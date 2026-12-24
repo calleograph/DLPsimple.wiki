@@ -1,6 +1,6 @@
 # Linux- и macOS-агенты
 
-Агент для Linux и macOS собирает файловые операции, изменения лог-файлов, активные окна, команды оболочки, буфер обмена и сеансы по политике группы. Агент прозрачный: не скрывается, не перехватывает пароли и не обходит ограничения ОС. Документация относится к [выпуску v0.39.0](https://github.com/calleograph/DLPsimple/releases/tag/v0.39.0). [Политики и сбор данных](Политики-и-сбор-данных) · [Границы проверки](Границы-проверки)
+Агент для Linux и macOS собирает файловые операции, изменения лог-файлов, активные окна, команды оболочки, буфер обмена и сеансы по политике группы. Агент прозрачный: не скрывается, не перехватывает пароли и не обходит ограничения ОС. Документация относится к [выпуску v0.40.3](https://github.com/calleograph/DLPsimple/releases/tag/v0.40.3). [Политики и сбор данных](Политики-и-сбор-данных) · [Границы проверки](Границы-проверки)
 
 ![Карточка станции Linux 0.39.0 в веб-консоли: показатели и телеметрия по Unix-категориям](images/linux-agent-workstation.png)
 
@@ -43,7 +43,7 @@ sudo bash agent/macos/agent-macos.sh install https://dlp.example.org <ключ-�
 
 | Источник | Категория | Событие и данные |
 | --- | --- | --- |
-| `linux-preload` / `linux-file` / `macos-file` | `file` | `file-opened`, `file-created`, `file-written`, `file-changed`, `file-deleted`, `file-renamed`; область из `unixPaths` (`id|/путь`), относительный путь, предыдущий путь, приложение |
+| `linux-preload` / `linux-file` / `macos-file` | `file` | `file-opened`, `file-created`, `file-written`, `file-changed`, `file-deleted`, `file-renamed`; область из `unixPaths` (`id\|/путь`), относительный путь, предыдущий путь, приложение |
 | `linux-logfile` / `macos-logfile` | `file` | `log-changed`: новые строки (до 240 символов) только из файлов `unixLogPaths` |
 | `linux-window` / `macos-window` | `application` | `foreground-observed`: приложение и `WM_CLASS` (Linux, X11 `xprop`) или bundle id/имя (macOS `osascript`), с учётом `applications` и `unixExcludedApplications` |
 | `linux-tty` / `macos-tty` | `process` | `command-observed`: новые команды из файлов истории `bash`/`zsh`/`fish` |
